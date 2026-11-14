@@ -3,6 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.mediaplayer;
+        
+import java.io.FileWriter;
+import java.io.IOException;
 
 /**
  *
@@ -22,5 +25,12 @@ public class Transaksipemutaran {
             ((Dapatdiunduh) media).prosesUnduh();
         }
         System.out.println("=========================");
+        
+        try (FileWriter pipaTulis = new FileWriter("log_pemutaran.txt", true)) {
+            String log = "Pemutaran: " + pengguna.getNama() + " | Media: " + media.getJudul() + "\n";
+            pipaTulis.write(log);
+        } catch (IOException e) {
+            System.out.println("Peringatan: Gagal menulis log pemutaran ke file." + e.getMessage());
+        }   
     }
 }

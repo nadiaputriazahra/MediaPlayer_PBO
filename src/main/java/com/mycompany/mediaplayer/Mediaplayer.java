@@ -16,19 +16,26 @@ public class Mediaplayer {
         Scanner scanner = new Scanner(System.in);
  
         Pusatmedia pusatmedia = new Pusatmedia("Media Center Unila");
+        
         pusatmedia.bukaPusatMedia();
-
-        try {
-            pusatmedia.tambahMedia(new Lagu("Hati-Hati di Jalan", 210, "Tulus", "Manusia"));
-            pusatmedia.tambahMedia(new Video("Belajar Java OOP", 900, "1080p"));
-            pusatmedia.tambahMedia(new Podcast("Ngobrol Teknologi", 1800, "Rina", 12));
-            pusatmedia.tambahMedia(new AudioBook("Laskar Pelangi", 3600, "Andi", 8));
-        } catch (Exception e) {
-            System.out.println("[ERROR DATA AWAL] " + e.getMessage());
+        pusatmedia.muatDataDariFile();
+        
+        if (pusatmedia.getJumlahMedia()==0){
+            try {
+                pusatmedia.tambahMedia(new Lagu("Hati-Hati di Jalan", 210, "Tulus", "Manusia"));
+                pusatmedia.tambahMedia(new Video("Belajar Java OOP", 900, "1080p"));
+                pusatmedia.tambahMedia(new Podcast("Ngobrol Teknologi", 1800, "Rina", 12));
+                pusatmedia.tambahMedia(new AudioBook("Laskar Pelangi", 3600, "Andi", 8));
+            } catch (Exception e) {
+                System.out.println("[ERROR DATA AWAL] " + e.getMessage());
+            }
         }
-        pusatmedia.tambahPengguna(new Pengguna("USR001", "Budi Santoso"));
-        pusatmedia.tambahPengguna(new Pengguna("USR002", "Siti Aminah"));
-        pusatmedia.tambahPengguna(new Pengguna("USR003", "Rudi Hartono"));
+        
+        if (pusatmedia.getJumlahPengguna()==0) {
+            pusatmedia.tambahPengguna(new Pengguna("USR001", "Budi Santoso"));
+            pusatmedia.tambahPengguna(new Pengguna("USR002", "Siti Aminah"));
+            pusatmedia.tambahPengguna(new Pengguna("USR003", "Rudi Hartono"));
+        }
  
         boolean isRunning = true;
  
@@ -42,9 +49,10 @@ public class Mediaplayer {
             System.out.println("2. Lihat Playlist");
             System.out.println("3. Cari Media");
             System.out.println("4. Manajemen Pengguna");
-            System.out.println("5. Pemutaran (Demo Association)");
-            System.out.println("6. Keluar");
-            System.out.print("Pilih Menu: 1-6: ");
+            System.out.println("5. Pemutaran");
+            System.out.println("6. Baca File Log Pemutaran (Demo File I/O Teks)");
+            System.out.println("7. Simpan & Keluar");
+            System.out.print("Pilih Menu: 1-7: ");
  
             try {
                 int pilihan = scanner.nextInt();
@@ -108,8 +116,8 @@ public class Mediaplayer {
                         System.out.println("\n-- Kelola Pengguna --");
                         System.out.println("1. Tambah Pengguna");
                         System.out.println("2. Cari Pengguna");
-                        System.out.println("3. Lihat Semua");
-                        System.out.print("Pilih: ");
+                        System.out.println("3. Lihat Semua Pengguna");
+                        System.out.print("Pilih Menu Pengguna (1-3): ");
                         int menuP = scanner.nextInt();
                         scanner.nextLine();
  
@@ -154,6 +162,11 @@ public class Mediaplayer {
                         }
                     }
                     case 6 -> {
+                        pusatmedia.bacaLogPemutaran();
+                    }
+                    case 7 -> {
+                        System.out.println("Menyimpan sesi ke database internal...");
+                        pusatmedia.simpanDataKeFile();
                         System.out.println("Terima kasih telah menggunakan Media Player!");
                         isRunning = false;
                     }

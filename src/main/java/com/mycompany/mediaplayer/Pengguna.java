@@ -4,11 +4,14 @@
  */
 package com.mycompany.mediaplayer;
 
+import java.io.Serializable;
 /**
  *
  * @author ASUS
  */
-public class Pengguna {
+public class Pengguna implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String id;
     private String nama;
     
