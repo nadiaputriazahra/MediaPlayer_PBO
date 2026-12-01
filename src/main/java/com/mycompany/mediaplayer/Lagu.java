@@ -47,4 +47,10 @@ public class Lagu extends Media implements Dapatdiunduh, Dapatdinilai {
     public void beriRating(int bintang) {
         System.out.println("-> [ULASAN LAGU] Lagu ini mendapat rating " + bintang + "/5 bintang.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+    return String.format("[Lagu] %s | Artis: %s | Album: %s | Durasi: %s",
+            this.judul, this.artis, this.album, formatDurasi());
+    }
 }

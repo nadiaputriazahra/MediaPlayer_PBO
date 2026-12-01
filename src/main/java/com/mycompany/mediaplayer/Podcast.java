@@ -40,4 +40,10 @@ public class Podcast extends Media implements Dapatdinilai {
     public void beriRating(int bintang) {
         System.out.println("-> [ULASAN PODCAST] Episode ini mendapat rating " + bintang + "/5 bintang.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+    return String.format("[Podcast] %s | Host: %s | Eps: %d | Durasi: %s",
+            this.judul, this.host, this.episode, formatDurasi());
+    }
 }

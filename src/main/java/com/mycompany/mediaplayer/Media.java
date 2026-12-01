@@ -49,4 +49,8 @@ public abstract class Media {
         System.out.println("Memutar media: " + judul);
     }
     public abstract void hitungEstimasiKuota();
+    
+    public String getInfoTeks() {
+    return String.format("Judul: %s | Durasi: %s", this.judul, formatDurasi());
+    }
 }

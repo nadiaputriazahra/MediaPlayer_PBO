@@ -44,4 +44,10 @@ public class  Video extends Media implements Dapatdiunduh, Dapatdinilai {
     public void beriRating(int bintang) {
         System.out.println("-> [ULASAN VIDEO] Video ini mendapat rating " + bintang + "/5 bintang.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+    return String.format("[Video] %s | Resolusi: %s | Durasi: %s",
+            this.judul, this.resolusi, formatDurasi());
+    }
 }

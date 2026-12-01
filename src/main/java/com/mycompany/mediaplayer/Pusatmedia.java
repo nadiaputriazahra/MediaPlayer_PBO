@@ -139,4 +139,88 @@ public class Pusatmedia {
             System.out.println("Gagal membuka file log.");
         }
     }
+    
+    public String getNamaPusat() {
+        return this.namaPusat;
+    }
+    
+    public String getSemuaMediaTeks() {
+        if (daftarMedia.isEmpty()) {
+            return "Belum ada media yang tersimpan di playlist.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarMedia.size(); i++) {
+            sb.append(i + 1).append(". ")
+              .append(daftarMedia.get(i).getInfoTeks())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+    
+    public String cariMediaLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaMediaTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        for (Media m : daftarMedia) {
+            if (m.getJudul().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+                sb.append(nomor++).append(". ")
+                  .append(m.getInfoTeks())
+                  .append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada media yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
+    
+    public String getSemuaPenggunaTeks() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Total Pengguna Terdaftar: ").append(dataPengguna.size()).append("\n\n");
+        for (Pengguna p : dataPengguna.values()) {
+            sb.append("- ID: ").append(p.getId())
+              .append(" | Nama: ").append(p.getNama())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+    
+    public ArrayList<String> getDaftarPenggunaCombo() {
+        ArrayList<String> hasil = new ArrayList<>();
+        for (Pengguna p : dataPengguna.values()) {
+            hasil.add(p.getId() + " - " + p.getNama());
+        }
+        return hasil;
+    }
+    
+    public ArrayList<String> getDaftarJudulMedia() {
+        ArrayList<String> hasil = new ArrayList<>();
+        for (int i = 0; i < daftarMedia.size(); i++) {
+            hasil.add((i + 1) + ". " + daftarMedia.get(i).getJudul());
+        }
+        return hasil;
+    }
+    
+    public String getLogPemutaranTeks() {
+        File fileLog = new File("log_pemutaran.txt");
+        if (!fileLog.exists()) {
+            return "Belum ada log pemutaran.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try {
+            Scanner mesinBaca = new Scanner(fileLog);
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+            mesinBaca.close();
+        } catch (FileNotFoundException e) {
+            return "Gagal membuka file log.";
+        }
+        return sb.toString();
+    }
 }
+
+
+

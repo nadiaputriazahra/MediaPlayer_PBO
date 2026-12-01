@@ -42,4 +42,10 @@ public class AudioBook extends Media implements Dapatdiunduh {
     public void prosesUnduh() {
         System.out.println("-> [PROSES UNDUH] " + jumlahBab + " bab audiobook diunduh satu per satu.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+    return String.format("[AudioBook] %s | Narator: %s | Bab: %d | Durasi: %s",
+            this.judul, this.narator, this.jumlahBab, formatDurasi());
+    }
 }
