@@ -6,9 +6,11 @@ com\mycompany\mediaplayer\Pusatmedia.class
 com\mycompany\mediaplayer\Media.class
 com\mycompany\mediaplayer\Lagu.class
 com\mycompany\mediaplayer\Dapatdiunduh.class
+com\mycompany\mediaplayer\DashboardController.class
 com\mycompany\mediaplayer\Podcast.class
 com\mycompany\mediaplayer\Speaker.class
 com\mycompany\mediaplayer\Video.class
+com\mycompany\mediaplayer\DialogHelper.class
 com\mycompany\mediaplayer\Dapatdinilai.class
 com\mycompany\mediaplayer\Transaksipemutaran.class
 com\mycompany\mediaplayer\Pengguna.class

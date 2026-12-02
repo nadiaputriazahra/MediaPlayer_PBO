@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="20" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.mediaplayer.DashboardController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="tgKategori"/>
+    </fx:define>
+
+    <!-- KIRI: FORM INPUT -->
+    <VBox spacing="3" prefWidth="380">
+        <Label text="Form Tambah Media" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+        <Label text="Jenis Media:"/>
+        <ComboBox fx:id="cbJenis" promptText="Pilih jenis media" prefWidth="380" onAction="#handleJenis"/>
+
+        <Label text="Judul:"/>
+        <TextField fx:id="tfJudul" promptText="Contoh: Hati-Hati di Jalan"/>
+        <Label fx:id="lblErrorJudul" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+        <Label text="Durasi (detik):"/>
+        <TextField fx:id="tfDurasi" promptText="Contoh: 210 (tekan Enter untuk simpan)" onKeyPressed="#handleEnter"/>
+        <Label fx:id="lblErrorDurasi" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+        <Label text="Info (artis / resolusi / host / narator):"/>
+        <TextField fx:id="tfInfo" promptText="Pilih jenis media dulu"/>
+        <Label fx:id="lblErrorInfo" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+        <Label text="Kategori:"/>
+        <HBox spacing="15">
+            <RadioButton fx:id="rbHiburan" text="Hiburan" toggleGroup="$tgKategori"/>
+            <RadioButton fx:id="rbEdukasi" text="Edukasi" toggleGroup="$tgKategori"/>
+        </HBox>
+
+        <Label text="Tanggal Rilis:"/>
+        <DatePicker fx:id="dpRilis" prefWidth="380"/>
+        <Label fx:id="lblErrorRilis" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+        <Label text="Deskripsi (maks 100 karakter):"/>
+        <TextArea fx:id="taDeskripsi" prefRowCount="2" wrapText="true"/>
+        <Label fx:id="lblErrorDeskripsi" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+        <CheckBox fx:id="chkBenar" text="Data yang saya isi sudah benar"/>
+
+        <HBox spacing="10">
+            <Button fx:id="btnSimpan" text="Simpan" onAction="#handleAksi"/>
+            <Button fx:id="btnReset" text="Reset" onAction="#handleAksi"/>
+        </HBox>
+    </VBox>
+
+    <!-- KANAN: DAFTAR MEDIA -->
+    <VBox spacing="8" HBox.hgrow="ALWAYS">
+        <Label text="Daftar Media (double-click untuk melihat detail)"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <ListView fx:id="lvMedia" VBox.vgrow="ALWAYS" onMouseClicked="#handleKlikDaftar"/>
+        <HBox spacing="10">
+            <Button text="Putar" onAction="#handlePutar"/>
+            <Button text="Hapus" onAction="#handleHapus"/>
+            <Button text="+ Pengguna" onAction="#handleTambahPengguna"/>
+        </HBox>
+        <Label fx:id="lblStatus" text="Siap."/>
+    </VBox>
+</HBox>

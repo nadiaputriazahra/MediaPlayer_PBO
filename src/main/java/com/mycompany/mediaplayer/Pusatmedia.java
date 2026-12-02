@@ -220,6 +220,29 @@ public class Pusatmedia {
         }
         return sb.toString();
     }
+    
+    public boolean isJudulSudahAda(String judul) {
+        for (Media m : daftarMedia) {
+            if (m.getJudul().equalsIgnoreCase(judul)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    public void hapusMedia(int index) {
+        daftarMedia.remove(index);
+    }
+    
+    public ArrayList<String> getDaftarInfoMedia() {
+        ArrayList<String> hasil = new ArrayList<>();
+        for (Media m : daftarMedia) {
+            hasil.add(String.format("[%s] %s | %d detik | %s",
+                    m.getClass().getSimpleName(), m.getJudul(), m.getDurasiDetik(), m.getKategori()));
+        }
+        return hasil;
+    }
+    
 }
 
 
