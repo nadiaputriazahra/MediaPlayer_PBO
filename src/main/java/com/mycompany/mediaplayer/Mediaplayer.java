@@ -4,118 +4,136 @@
 
 package com.mycompany.mediaplayer;
 
+import com.mycompany.mediaplayer.controller.DashboardController;
+import com.mycompany.mediaplayer.controller.LoginController;
+import com.mycompany.mediaplayer.model.AudioBook;
+import com.mycompany.mediaplayer.model.Lagu;
+import com.mycompany.mediaplayer.model.Pengguna;
+import com.mycompany.mediaplayer.model.Podcast;
+import com.mycompany.mediaplayer.model.Pusatmedia;
+import com.mycompany.mediaplayer.model.Video;
+import com.mycompany.mediaplayer.view.DialogHelper;
+
+import java.io.IOException;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.VBox;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 /**
  *
  * @author ASUS
  */
 public class Mediaplayer extends Application {
+    private static final String PATH_LOGIN_FXML = "/com/mycompany/mediaplayer/fxml/LoginView.fxml";
+    private static final String PATH_DASHBOARD_FXML = "/com/mycompany/mediaplayer/fxml/DashboardView.fxml";
 
-    private Stage stage;
-    private Pusatmedia pusatMedia;
+    private Pusatmedia model;
+    private Stage primaryStage;
 
     @Override
-    public void start(Stage primaryStage) {
-        this.stage = primaryStage;
+    public void start(Stage stage) {
+        this.primaryStage = stage;
 
-        pusatMedia = new Pusatmedia("Media Center Unila");
-        pusatMedia.muatDataDariFile();
-        isiDataAwal();
+        model = new Pusatmedia("Media Center Unila");
+        model.bukaPusatMedia();
+        muatDataAwal();
 
-        stage.setOnCloseRequest(event -> {
-            if (DialogHelper.konfirmasi("Keluar Aplikasi", "Simpan data dan tutup aplikasi?")) {
-                pusatMedia.simpanDataKeFile();
-            } else {
+        primaryStage.setOnCloseRequest(event -> {
+            if (!DialogHelper.konfirmasi("Keluar Aplikasi", "Simpan data dan tutup aplikasi?")) {
                 event.consume();
-            }
-        });
-
-        stage.setTitle("Media Player - Login");
-        stage.setScene(buatSceneLogin());
-        stage.show();
-    }
-
-    private void isiDataAwal() {
-        if (pusatMedia.getJumlahMedia() == 0) {
-            try {
-                pusatMedia.tambahMedia(new Lagu("Hati-Hati di Jalan", 210, "Tulus", "Manusia"));
-                pusatMedia.tambahMedia(new Video("Belajar Java OOP", 900, "1080p"));
-                pusatMedia.tambahMedia(new Podcast("Ngobrol Teknologi", 1800, "Rina", 12));
-                pusatMedia.tambahMedia(new AudioBook("Laskar Pelangi", 3600, "Andi", 8));
-            } catch (Exception e) {
-                System.out.println("[ERROR DATA AWAL] " + e.getMessage());
-            }
-        }
-        if (pusatMedia.getJumlahPengguna() == 0) {
-            pusatMedia.tambahPengguna(new Pengguna("USR001", "Budi Santoso"));
-            pusatMedia.tambahPengguna(new Pengguna("USR002", "Siti Aminah"));
-        }
-    }
-
-    private Scene buatSceneLogin() {
-        VBox root = new VBox(10);
-        root.setPadding(new Insets(25));
-        root.setAlignment(Pos.CENTER);
-
-        Label lblJudul = new Label("MEDIA PLAYER UNILA");
-        lblJudul.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
-
-        TextField tfUser = new TextField();
-        tfUser.setPromptText("Username (admin)");
-        PasswordField pfPass = new PasswordField();
-        pfPass.setPromptText("Password (1234)");
-        Label lblError = new Label();
-        lblError.setStyle("-fx-text-fill: red;");
-        Button btnMasuk = new Button("Masuk");
-
-        Runnable login = () -> {
-            lblError.setText("");
-            if (tfUser.getText().trim().isEmpty() || pfPass.getText().isEmpty()) {
-                lblError.setText("Username dan password wajib diisi.");
                 return;
             }
-            if (tfUser.getText().trim().equals("admin") && pfPass.getText().equals("1234")) {
-                tampilkanDashboard();
-            } else {
-                DialogHelper.error("Login Gagal", "Username atau password salah!");
-            }
-        };
-
-        btnMasuk.setOnAction(event -> login.run());
-        pfPass.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ENTER) {
-                login.run();
+            try {
+                model.simpanDataKeFile();
+            } catch (IOException e) {
+                DialogHelper.error("Gagal Menyimpan", "Data gagal disimpan saat menutup aplikasi: " + e.getMessage());
             }
         });
 
-        root.getChildren().addAll(lblJudul, tfUser, pfPass, btnMasuk, lblError);
-        return new Scene(root, 360, 300);
+        tampilkanLogin();
+        primaryStage.show();
     }
 
-    private void tampilkanDashboard() {
+    private void muatDataAwal() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/mediaplayer/fxml/DashboardView.fxml"));
+            model.muatDataDariFile();
+        } catch (IOException | ClassNotFoundException e) {
+            DialogHelper.warning("Peringatan Muat Data", "Gagal memuat data awal dari berkas: " + e.getMessage());
+        }
+        try {
+            isiDataContohJikaKosong();
+        } catch (Exception e) {
+            DialogHelper.error("Gagal Membuat Data Awal", e.getMessage());
+        }
+    }
+
+    private void isiDataContohJikaKosong() throws Exception {
+        if (model.getJumlahMedia() == 0) {
+            model.tambahMedia(new Lagu("Hati-Hati di Jalan", 210, "Tulus", "Manusia"));
+            model.tambahMedia(new Video("Belajar Java OOP", 900, "1080p"));
+            model.tambahMedia(new Podcast("Ngobrol Teknologi", 1800, "Rina", 12));
+            model.tambahMedia(new AudioBook("Laskar Pelangi", 3600, "Andi", 8));
+        }
+        if (model.getJumlahPengguna() == 0) {
+            model.tambahPengguna(new Pengguna("USR001", "Budi Santoso"));
+            model.tambahPengguna(new Pengguna("USR002", "Siti Aminah"));
+        }
+    }
+
+    private void tampilkanLogin() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(PATH_LOGIN_FXML));
+            Parent root = loader.load();
+
+            LoginController controller = loader.getController();
+            controller.setOnLoginSuccess(this::tampilkanDashboard);
+
+            Scene sceneLogin = new Scene(root, 420, 300);
+            sceneLogin.setOnKeyPressed(event -> {
+                if (event.getCode() == KeyCode.ESCAPE) {
+                    controller.handleShortcutReset();
+                }
+            });
+
+            primaryStage.setTitle("Media Player - Login Petugas");
+            primaryStage.setScene(sceneLogin);
+            primaryStage.setResizable(false);
+            primaryStage.setMinWidth(0);
+            primaryStage.setMinHeight(0);
+            primaryStage.sizeToScene();
+            primaryStage.centerOnScreen();
+        } catch (IOException | IllegalStateException e) {
+            DialogHelper.error("Kesalahan Memuat View", "Gagal memuat LoginView.fxml: " + e.getMessage());
+        }
+    }
+
+    private void tampilkanDashboard(String namaPetugas) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(PATH_DASHBOARD_FXML));
             Parent root = loader.load();
 
             DashboardController controller = loader.getController();
-            controller.setPusatMedia(pusatMedia);
+            controller.initData(model, namaPetugas, this::tampilkanLogin);
 
-            stage.setTitle("Media Player - Dashboard");
-            stage.setScene(new Scene(root, 960, 680));
-            stage.sizeToScene();
-            stage.centerOnScreen();
-        } catch (Exception e) {
-            DialogHelper.error("Gagal Memuat Tampilan", "File FXML tidak dapat dimuat:\n" + e.getMessage());
-            e.printStackTrace();
+            Scene sceneDashboard = new Scene(root, 960, 680);
+            sceneDashboard.getAccelerators().put(
+                    new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN),
+                    controller::handleSimpanData);
+
+            primaryStage.setTitle("Media Player - Dashboard Utama");
+            primaryStage.setScene(sceneDashboard);
+            primaryStage.setResizable(true);
+            primaryStage.setMinWidth(820);
+            primaryStage.setMinHeight(540);
+            primaryStage.sizeToScene();
+            primaryStage.centerOnScreen();
+        } catch (IOException | IllegalStateException e) {
+            DialogHelper.error("Kesalahan Memuat View", "Gagal memuat DashboardView.fxml: " + e.getMessage());
         }
     }
 
